@@ -1,0 +1,12 @@
+Assignment –3
+Overview of SQL.
+
+1) Does ANSI recognize the data type DATE?
+Ans: Yes, ANSI (American National Standards Institute) does recognize the DATE data type.
+According to the ANSI/ISO SQL standard, the DATE data type is defined as:
+Format: It strictly follows the Gregorian calendar.
+Components: It must contain only Year, Month, and Day.
+Literal Format: The standard literal format for a date in ANSI SQL is YYYY-MM-DD (e.g., '1990-10-03').
+
+2) Which subdivision of SQL is used to insert values in tables?
+Ans: Data Manipulation Language(DML).

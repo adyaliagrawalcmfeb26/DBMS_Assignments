@@ -1,0 +1,87 @@
+Assignment –5 Relational and Logical
+Operators.
+
+1) Write a query that will give you all orders for more than Rs. 1,000.
+Ans:SELECT * FROM ORDERS
+    -> WHERE Amt > 1000;
+
+2) Write a query that will give you the names and cities of all salespeople in
+London with a commission above .10.
+Ans: mysql> SELECT Sname, City 
+    -> FROM SALESPEOPLE 
+    -> WHERE City = 'London' AND Comm > 0.10;
+
+3) Write a query on the Customers table whose output will exclude all customers
+with a rating <= 100, unless they are located in Rome.
+Ans: SELECT * FROM CUSTOMERS
+    -> WHERE Rating > 100 OR City = 'Rome';
+
+4) What will be the output from the following query?
+Select * from Orders
+where (Amt < 1000 OR
+NOT (Odate = ‘1990-10-03’
+AND Cnum > 2003));
+
+Ans: Part A: Amt < 1000, Any order with a small amount is automatically included, regardless of anything else.
+Part B: NOT (Odate = '1990-10-03' AND Cnum > 2003), This part is a filter that excludes a specific group. It says: "Show me anything that is NOT (an order from Oct 3rd AND belonging to a customer ID higher than 2003)."
+
++------+---------+------------+------+------+
+| Onum | Amt     | Odate      | Cnum | Snum |
++------+---------+------------+------+------+
+| 3001 |   18.69 | 1990-10-03 | 2008 | 1007 |
+| 3003 |  767.19 | 1990-10-03 | 2001 | 1001 |
+| 3005 | 5160.45 | 1990-10-03 | 2003 | 1002 |
+| 3009 | 1713.23 | 1990-10-04 | 2002 | 1003 |
+| 3007 |   75.75 | 1990-10-04 | 2004 | 1002 |
+| 3008 |    4723 | 1990-10-05 | 2006 | 1001 |
+| 3010 | 1309.95 | 1990-10-06 | 2004 | 1002 |
+| 3011 | 9891.88 | 1990-10-06 | 2006 | 1001 |
++------+---------+------------+------+------+
+
+5) What will be the output of the following query?
+Select * from Orders
+where NOT ((odate = ‘1990-10-03’ OR snum
+>1006) AND amt >= 1500);
+
+Ans: The NOT at the beginning applies to everything inside the outer parentheses. A row is hidden only if the following is true:
+The amount is $1500 or more (amt >= 1500)
+AND either the date is '1990-10-03' OR the salesperson ID is greater than 1006.
+If an order meets both those conditions, it is deleted from the result set.
+
++------+---------+------------+------+------+
+| Onum | Amt     | Odate      | Cnum | Snum |
++------+---------+------------+------+------+
+| 3001 |   18.69 | 1990-10-03 | 2008 | 1007 |
+| 3003 |  767.19 | 1990-10-03 | 2001 | 1001 |
+| 3006 | 1098.16 | 1990-10-03 | 2008 | 1007 |
+| 3009 | 1713.23 | 1990-10-04 | 2002 | 1003 |
+| 3007 |   75.75 | 1990-10-04 | 2004 | 1002 |
+| 3008 |    4723 | 1990-10-05 | 2006 | 1001 |
+| 3010 | 1309.95 | 1990-10-06 | 2004 | 1002 |
+| 3011 | 9891.88 | 1990-10-06 | 2006 | 1001 |
++------+---------+------------+------+------+
+
+6) What is a simpler way to write this query?
+Select snum, sname, city, comm From Salespeople
+where (comm > .12 OR comm <.14);
+
+Ans: SELECT Snum, Sname, City, Comm FROM SALESPEOPLE;
+
+Condition A: Comm > 0.12 (includes 0.13, 0.14, 0.15, etc.)
+Condition B: Comm < 0.14 (includes 0.13, 0.12, 0.10, etc.)
+Since OR is used, a salesperson only needs to satisfy one of those to show up.
+->If a salesperson has a commission of 0.50, they pass because they are > 0.12.
+->If a salesperson has a commission of 0.01, they pass because they are < 0.14.
+->If a salesperson has a commission of 0.13, they pass both!
+Every possible number is either greater than 0.12 or less than 0.14.
++------+---------+-----------+------+
+| Snum | Sname   | City      | Comm |
++------+---------+-----------+------+
+| 1001 | Peel    | London    | 0.12 |
+| 1002 | Serres  | San Jose  | 0.12 |
+| 1004 | Motika  | London    | 0.11 |
+| 1007 | Rifkin  | Barcelona | 0.15 |
+| 1003 | Axelrod | New York  |  0.1 |
++------+---------+-----------+------+
+
+
